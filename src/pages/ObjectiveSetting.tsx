@@ -124,7 +124,7 @@ export function ObjectiveSetting() {
         </div>
       </Section>
 
-      <Section id="steps" tone="stone" eyebrow="Step by step" title="Your Objective Setting journey" intro={<RoleNote>switch the view at the top to compare</RoleNote>}>
+      <Section id="steps" tone="stone" eyebrow="Step by step" title="Your Objective Setting journey" intro={<RoleNote />}>
         <StepTimeline steps={OBJECTIVE_STEPS} />
       </Section>
 

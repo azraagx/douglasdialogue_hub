@@ -14,10 +14,9 @@ export const LANGUAGES: LanguageOption[] = [
 type Dict = Record<string, string>;
 export const UI_STRINGS: Record<string, Dict> = {
   en: {
-    'role.label': 'Viewing as',
+    'role.label': 'Signed in as',
     'role.employee': 'Employee',
     'role.manager': 'Manager',
-    'role.demo': 'Demo view selector — not a login or permission setting.',
     'lang.label': 'Language',
     'assistant.name': 'Dialogue Guide',
     'assistant.sub': 'Your companion for a clearer dialogue.',

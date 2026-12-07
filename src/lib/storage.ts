@@ -16,3 +16,10 @@ export function write(store: 'local' | 'session', key: string, value: unknown) {
     /* ignore */
   }
 }
+export function remove(store: 'local' | 'session', key: string) {
+  try {
+    (store === 'local' ? window.localStorage : window.sessionStorage).removeItem(key);
+  } catch {
+    /* ignore */
+  }
+}

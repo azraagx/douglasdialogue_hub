@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { MAIN_NAV } from '../content/navigation';
@@ -8,45 +8,23 @@ import { useApp } from '../state/AppContext';
 import { useEscape, useFocusTrap, useOutside } from '../lib/hooks';
 import { media } from '../lib/base';
 import { Icon } from './Icon';
-import type { Role } from '../content/types';
 
-/* ---------------- Role switcher ---------------- */
+/* ---------------- Signed-in role (read-only) + sign out ---------------- */
 
-export function RoleSwitcher({ compact = false }: { compact?: boolean }) {
-  const { role, setRole } = useApp();
-  const id = useId();
-  const roles: Role[] = ['employee', 'manager'];
+export function RoleBadge({ compact = false }: { compact?: boolean }) {
+  const { role, signOut } = useApp();
   return (
-    <div className={`role-switch ${compact ? 'role-switch--compact' : ''}`}>
-      <span className="role-switch__label" id={id}>
-        {t('role.label')} <span className="role-switch__demo" title={t('role.demo')}>Demo</span>
+    <div className={`role-badge ${compact ? 'role-badge--compact' : ''}`}>
+      <span className="role-badge__who">
+        <Icon name={role === 'manager' ? 'users' : 'user'} size={16} />
+        <span>
+          <span className="role-badge__label">{t('role.label')}</span>
+          <strong>{t(`role.${role}`)}</strong>
+        </span>
       </span>
-      <div className="role-switch__track" role="radiogroup" aria-labelledby={id} aria-describedby={`${id}-d`} data-role={role}>
-        <span className="role-switch__thumb" aria-hidden="true" />
-        {roles.map((r) => (
-          <button
-            key={r}
-            type="button"
-            role="radio"
-            aria-checked={role === r}
-            className={role === r ? 'is-active' : ''}
-            onClick={() => setRole(r)}
-            onKeyDown={(e) => {
-              if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
-                e.preventDefault();
-                const next = r === 'employee' ? 'manager' : 'employee';
-                setRole(next);
-                (e.currentTarget.parentElement?.querySelector(`[data-r="${next}"]`) as HTMLElement | null)?.focus();
-              }
-            }}
-            data-r={r}
-            tabIndex={role === r ? 0 : -1}
-          >
-            {t(`role.${r}`)}
-          </button>
-        ))}
-      </div>
-      <span id={`${id}-d`} className="sr-only">{t('role.demo')}</span>
+      <button type="button" className="role-badge__out" onClick={signOut}>
+        <Icon name="logout" size={16} /> Sign out
+      </button>
     </div>
   );
 }
@@ -155,7 +133,7 @@ export function AppHeader() {
         <SearchTrigger onOpen={() => setSearch(true)} />
 
         <div className="header-tools">
-          <RoleSwitcher />
+          <RoleBadge />
           <LanguageSelector />
         </div>
 
@@ -234,7 +212,7 @@ export function AppHeader() {
             <span className="brand__product">#DOUGLASDialogue <em>Hub</em></span>
             <button type="button" className="icon-btn" aria-label="Close menu" onClick={closeMobile}><Icon name="close" /></button>
           </div>
-          <RoleSwitcher compact />
+          <RoleBadge compact />
           <nav aria-label="Mobile">
             <ul className="mobile-nav__list">
               {MAIN_NAV.map((item) =>

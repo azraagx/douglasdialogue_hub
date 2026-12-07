@@ -112,7 +112,7 @@ function NextSteps() {
     <Section id="next" tone="mint" className="next" eyebrow="What should I do now?" title="Your next steps">
       <div className="next__grid">
         <div className="next__controls" data-reveal>
-          <p>Choose a phase and get guidance tailored to your {role === 'manager' ? 'Manager' : 'Employee'} view. Switch the view at the top of the page at any time.</p>
+          <p>Choose a phase and get guidance tailored to your {role === 'manager' ? 'Manager' : 'Employee'} role.</p>
           <div className="seg seg--stack" role="radiogroup" aria-label="Choose a dialogue phase">
             {PHASES.map((p) => (
               <button key={p.id} type="button" role="radio" aria-checked={phase === p.id} className={phase === p.id ? 'is-active' : ''} onClick={() => setPhase(p.id)}>

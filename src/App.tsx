@@ -15,6 +15,7 @@ import { LearningNuggets } from './pages/LearningNuggets';
 import { CompetencyGuide } from './pages/CompetencyGuide';
 import { NotFound } from './pages/NotFound';
 import { InfoBar } from './components/InfoBar';
+import { Login } from './pages/Login';
 
 const TITLES: Record<string, string> = {
   '/': 'Dialogue Dashboard',
@@ -48,8 +49,17 @@ function useRouteEffects() {
 }
 
 export function App() {
+  const { signedIn, liveMessage } = useApp();
+  return (
+    <>
+      {signedIn ? <Hub /> : <Login />}
+      <div className="sr-only" role="status" aria-live="polite">{liveMessage}</div>
+    </>
+  );
+}
+
+function Hub() {
   const location = useLocation();
-  const { liveMessage } = useApp();
   useRouteEffects();
   return (
     <>
@@ -71,7 +81,6 @@ export function App() {
       </main>
       <AppFooter />
       <DialogueAssistant />
-      <div className="sr-only" role="status" aria-live="polite">{liveMessage}</div>
     </>
   );
 }

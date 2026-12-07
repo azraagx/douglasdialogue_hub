@@ -52,10 +52,6 @@ export function KnowledgeCenter() {
     } else setArticle(k);
   }, [itemParam, role]);
 
-  // Close an open article/FAQ if the view switches to a role that may not see it.
-  useEffect(() => {
-    if (article && !isVisibleFor(article.role, role)) setArticle(null);
-  }, [role, article]);
 
   const results = useMemo(() => {
     const q = query.toLowerCase().trim();

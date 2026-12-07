@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { BREADCRUMBS } from '../content/navigation';
 import { LINKS, PHASE_WINDOWS, SAP_FORM_LOCATION, SUPPORT } from '../content/config';
-import type { ChecklistItem, LinkRef, PhaseId, Role } from '../content/types';
+import type { ChecklistItem, LinkRef, PhaseId } from '../content/types';
 import type { ProcessStep } from '../content/phases';
 import { useApp } from '../state/AppContext';
 import { useEscape, useFocusTrap, useReveal } from '../lib/hooks';
@@ -312,24 +312,6 @@ export function SupportContact() {
     <p className="muted small">
       Questions about the process or SAP support? Contact <a className="text-link-inline" href={`mailto:${SUPPORT.email}`}>{SUPPORT.email}</a> or your local HR team.
     </p>
-  );
-}
-
-/* ---------------- Role-aware toggle (local tab between employee/manager content) ---------------- */
-
-export function RoleTabs({ render }: { render: (r: Role) => ReactNode }) {
-  const { role, setRole } = useApp();
-  return (
-    <div className="role-tabs">
-      <div className="seg" role="tablist" aria-label="Choose view">
-        {(['employee', 'manager'] as Role[]).map((r) => (
-          <button key={r} type="button" role="tab" aria-selected={role === r} className={role === r ? 'is-active' : ''} onClick={() => setRole(r)}>
-            <Icon name={r === 'manager' ? 'users' : 'user'} size={16} /> {r === 'manager' ? 'Manager view' : 'Employee view'}
-          </button>
-        ))}
-      </div>
-      <div className="role-tabs__panel" role="tabpanel" key={role}>{render(role)}</div>
-    </div>
   );
 }
 

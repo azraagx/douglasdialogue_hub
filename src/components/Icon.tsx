@@ -23,6 +23,7 @@ const paths: Record<string, string> = {
   print: 'M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z',
   plus: 'M12 5v14M5 12h14',
   minus: 'M5 12h14',
+  logout: 'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10',
   help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01',
 };
 

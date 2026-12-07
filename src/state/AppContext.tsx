@@ -1,12 +1,15 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import type { Role } from '../content/types';
-import { read, write } from '../lib/storage';
+import { read, remove, write } from '../lib/storage';
 
 interface Locale { language: string; country: string }
 
 interface AppState {
+  /** The role chosen at sign-in. Only meaningful while `signedIn` is true. */
   role: Role;
-  setRole: (r: Role) => void;
+  signedIn: boolean;
+  signIn: (r: Role) => void;
+  signOut: () => void;
   locale: Locale;
   setLocale: (l: Locale) => void;
   /** Demo checklist state — fictional, stored only in this browser. */
@@ -22,7 +25,8 @@ interface AppState {
 const Ctx = createContext<AppState | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [role, setRoleState] = useState<Role>(() => read('session', 'ddh.role', 'employee'));
+  // Role is chosen once on the sign-in screen and kept for this browser session.
+  const [sessionRole, setSessionRole] = useState<Role | null>(() => read<Role | null>('session', 'ddh.session-role', null));
   const [locale, setLocaleState] = useState<Locale>(() => read('local', 'ddh.locale', { language: 'en', country: 'global' }));
   const [checked, setChecked] = useState<Record<string, boolean>>(() => read('local', 'ddh.demo-checklists', {}));
   const [assistantOpen, setAssistantOpen] = useState(false);
@@ -33,11 +37,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
     window.setTimeout(() => setLive(msg), 40);
   }, []);
 
-  const setRole = useCallback((r: Role) => {
-    setRoleState(r);
-    write('session', 'ddh.role', r);
-    announce(`Now showing the ${r === 'manager' ? 'Manager' : 'Employee'} view.`);
+  const signIn = useCallback((r: Role) => {
+    setSessionRole(r);
+    write('session', 'ddh.session-role', r);
+    announce(`Signed in as ${r === 'manager' ? 'Manager' : 'Employee'}.`);
   }, [announce]);
+
+  const signOut = useCallback(() => {
+    setSessionRole(null);
+    remove('session', 'ddh.session-role');
+    setAssistantOpen(false);
+  }, []);
+
+  const role: Role = sessionRole ?? 'employee';
+  const signedIn = sessionRole !== null;
 
   const setLocale = useCallback((l: Locale) => {
     setLocaleState(l);
@@ -62,8 +75,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ role, setRole, locale, setLocale, checked, toggleCheck, resetChecks, assistantOpen, setAssistantOpen, announce, liveMessage }),
-    [role, setRole, locale, setLocale, checked, toggleCheck, resetChecks, assistantOpen, announce, liveMessage],
+    () => ({ role, signedIn, signIn, signOut, locale, setLocale, checked, toggleCheck, resetChecks, assistantOpen, setAssistantOpen, announce, liveMessage }),
+    [role, signedIn, signIn, signOut, locale, setLocale, checked, toggleCheck, resetChecks, assistantOpen, announce, liveMessage],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

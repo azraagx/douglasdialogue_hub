@@ -30,7 +30,9 @@ function CompCard({ c, onOpen, i }: { c: Competency; onOpen: () => void; i: numb
 }
 
 export function CompetencyGuide() {
-  const { role, setRole } = useApp();
+  const { role } = useApp();
+  // Local to the chart only — lets anyone compare the two weightings without changing their role.
+  const [weightFor, setWeightFor] = useState(role);
   const [params, setParams] = useSearchParams();
   const [open, setOpen] = useState<string | null>(null);
   // Deep link from search: ?competency=<id> opens the detail drawer.
@@ -42,7 +44,7 @@ export function CompetencyGuide() {
   const ref = useReveal<HTMLDivElement>();
   const core = COMPETENCIES.filter((c) => c.group === 'core');
   const lead = COMPETENCIES.filter((c) => c.group === 'leadership');
-  const weighting = RATING.weighting[role];
+  const weighting = RATING.weighting[weightFor];
 
   return (
     <>
@@ -95,8 +97,7 @@ export function CompetencyGuide() {
       <Section id="leadership" tone="dark" eyebrow="C · Leadership Competencies" title="How we inspire, guide and enable" intro={<p>{COMPETENCY_GROUPS.leadership.intro} <strong>{COMPETENCY_GROUPS.leadership.appliesTo}.</strong></p>}>
         {role === 'employee' && (
           <div className="lead-intro" data-reveal>
-            <p>These three competencies describe what you can expect from leadership at DOUGLAS. Detailed assessment guidance is shown in the Manager view.</p>
-            <button type="button" className="btn btn--light btn--sm" onClick={() => setRole('manager')}>Switch to Manager view</button>
+            <p>These three competencies describe what you can expect from leadership at DOUGLAS. Detailed assessment guidance is available to managers.</p>
           </div>
         )}
         <div className={`lead-grid ${role === 'employee' ? 'lead-grid--intro' : ''}`}>
@@ -124,8 +125,8 @@ export function CompetencyGuide() {
           <div className="rating__donut-wrap" data-reveal>
             <Donut parts={weighting} />
             <div className="seg seg--sm" role="radiogroup" aria-label="Show weighting for">
-              <button type="button" role="radio" aria-checked={role === 'employee'} className={role === 'employee' ? 'is-active' : ''} onClick={() => setRole('employee')}>Employees</button>
-              <button type="button" role="radio" aria-checked={role === 'manager'} className={role === 'manager' ? 'is-active' : ''} onClick={() => setRole('manager')}>Leaders</button>
+              <button type="button" role="radio" aria-checked={weightFor === 'employee'} className={weightFor === 'employee' ? 'is-active' : ''} onClick={() => setWeightFor('employee')}>Employees</button>
+              <button type="button" role="radio" aria-checked={weightFor === 'manager'} className={weightFor === 'manager' ? 'is-active' : ''} onClick={() => setWeightFor('manager')}>Leaders</button>
             </div>
           </div>
           <div className="rating__cards">

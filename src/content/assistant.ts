@@ -78,7 +78,7 @@ export const INTENTS: Intent[] = [
   {
     id: 'manager',
     keywords: ['manager resource', 'manager', 'leader', 'my team', 'line manager', 'leadership'],
-    reply: 'Here are the most relevant resources for managers: the Objective Setting manager checklist, the Mid-Year conversation guide, Leadership Competencies and the rating framework. Tip: switch the view to “Manager” at the top to see manager guidance on every page.',
+    reply: 'Here are the most relevant resources for managers: the Objective Setting manager checklist, the Mid-Year conversation guide, Leadership Competencies and the rating framework.',
     links: [
       { label: 'Objective Setting — manager steps', to: '/objective-setting#steps' },
       { label: 'Mid-Year conversation guide', to: '/mid-year#prepare' },

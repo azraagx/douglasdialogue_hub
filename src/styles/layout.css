@@ -50,17 +50,6 @@
 .menu-btn:hover { background: var(--stone); }
 
 /* Role switcher */
-.role-switch { display: flex; align-items: center; gap: 10px; }
-.role-switch__label { font-size: 0.72rem; color: var(--ink-mute); line-height: 1.15; text-align: right; }
-.role-switch__demo { display: block; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mint-deep); font-weight: 650; }
-.role-switch__track { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 0; background: var(--stone); border: 1px solid var(--line); }
-.role-switch__thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 0; background: var(--n90); box-shadow: var(--shadow-s); transition: transform var(--t) var(--ease); }
-.role-switch__track[data-role='manager'] .role-switch__thumb { transform: translateX(100%); }
-.role-switch__track button { position: relative; z-index: 1; padding: 7px 14px; font-size: 0.8rem; font-weight: 600; border-radius: 0; color: var(--ink-soft); transition: color var(--t) var(--ease); min-height: 34px; }
-.role-switch__track button.is-active { color: #fff; }
-.role-switch--compact { flex-direction: column; align-items: stretch; gap: 8px; margin: 8px 0 20px; }
-.role-switch--compact .role-switch__label { text-align: left; display: flex; gap: 8px; align-items: baseline; }
-.role-switch--compact .role-switch__track button { padding: 10px; min-height: 44px; }
 
 /* Language */
 .lang { position: relative; }
@@ -132,7 +121,6 @@
   .brand__logo { height: 26px; }
   .brand__product { font-size: 0.78rem; line-height: 1.15; }
   .brand__product em { display: block; }
-  .role-switch__label { display: none; }
   .main-nav__link { padding: 10px 8px; font-size: 0.84rem; }
   .main-nav__link::after { left: 8px; right: 8px; }
 }

@@ -3,7 +3,7 @@ import { ASSISTANT_COPY, QUICK_ACTIONS } from '../content/assistant';
 import type { LinkRef } from '../content/types';
 import { answer } from '../lib/assistantEngine';
 import { useApp } from '../state/AppContext';
-import { useEscape } from '../lib/hooks';
+import { useEscape, useOutside } from '../lib/hooks';
 import { t } from '../content/i18n';
 import { Icon } from './Icon';
 import { SmartLink } from './SmartLink';
@@ -25,6 +25,8 @@ export function DialogueAssistant() {
   const idRef = useRef(1);
   const close = useCallback(() => setAssistantOpen(false), [setAssistantOpen]);
   useEscape(open, close);
+  // Clicking anywhere on the page outside the panel closes it.
+  const panelRef = useOutside<HTMLDivElement>(open, close);
   const wasOpen = useRef(false);
   useEffect(() => {
     // Non-modal panel: move focus in on open, return it to the launcher on close.
@@ -65,13 +67,16 @@ export function DialogueAssistant() {
         aria-expanded={open}
         aria-label="Open Dialogue Guide assistant"
       >
-        <span className="assistant-launcher__icon"><Icon name="sparkle" size={20} /></span>
-        <span className="assistant-launcher__text">Dialogue Guide</span>
+        <span className="assistant-launcher__icon"><Icon name="sparkle" size={30} /></span>
+        <span className="assistant-launcher__text">
+          <strong>Dialogue Guide</strong>
+          <small>Questions? Ask me here</small>
+        </span>
       </button>
 
       <div className={`assistant ${open ? 'is-open' : ''}`} aria-hidden={!open}>
         {open && (
-          <div className="assistant__panel" role="dialog" aria-modal="false" aria-labelledby="assistant-title">
+          <div className="assistant__panel" ref={panelRef} role="dialog" aria-modal="false" aria-labelledby="assistant-title">
             <header className="assistant__head">
               <span className="assistant__avatar" aria-hidden="true"><Icon name="sparkle" size={18} /></span>
               <div>

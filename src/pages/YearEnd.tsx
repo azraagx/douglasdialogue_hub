@@ -7,7 +7,7 @@ import { useApp } from '../state/AppContext';
 import { media } from '../lib/base';
 import { Icon } from '../components/Icon';
 import { SmartLink } from '../components/SmartLink';
-import { Accordion, Checklist, ContextSupport, PageHero, RoleTabs, Section, StepTimeline, SupportContact } from '../components/ui';
+import { Accordion, Checklist, ContextSupport, PageHero, Section, StepTimeline, SupportContact } from '../components/ui';
 import { CompetencyDrawer } from '../components/CompetencyDrawer';
 
 const EXCEPTIONS = [
@@ -51,30 +51,26 @@ export function YearEnd() {
       </Section>
 
       <Section id="views" tone="stone" eyebrow="Role-specific preparation" title="Prepare in your role">
-        <RoleTabs
-          render={(r) => (
-            <div className="reflect-grid">
-              {YEAREND_REFLECTION[r].map((b, i) => (
-                <article key={b.title} className="reflect-card" style={{ ['--i' as string]: i }}>
-                  <span className="reflect-card__n">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="h4">{b.title}</h3>
-                  <ul className="dot-list">{b.items.map((it) => <li key={it}>{it}</li>)}</ul>
-                </article>
-              ))}
-              {r === 'manager' && (
-                <article className="reflect-card reflect-card--dark">
-                  <p className="eyebrow eyebrow--light">Official process reminders</p>
-                  <ul className="check-list check-list--light">
-                    <li><Icon name="check" size={16} />Schedule a face-to-face “Year-End Dialogue” meeting.</li>
-                    <li><Icon name="check" size={16} />The rating becomes visible to the employee once you click “Send to Year-End Dialogue”.</li>
-                    <li><Icon name="check" size={16} />Agree on the final rating together; then document it and click “Send to Completion”.</li>
-                    <li><Icon name="check" size={16} />Give constant feedback during the year — no surprises at Year-End.</li>
-                  </ul>
-                </article>
-              )}
-            </div>
+        <div className="reflect-grid">
+          {YEAREND_REFLECTION[role].map((b, i) => (
+            <article key={b.title} className="reflect-card" style={{ ['--i' as string]: i }}>
+              <span className="reflect-card__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="h4">{b.title}</h3>
+              <ul className="dot-list">{b.items.map((it) => <li key={it}>{it}</li>)}</ul>
+            </article>
+          ))}
+          {role === 'manager' && (
+            <article className="reflect-card reflect-card--dark">
+              <p className="eyebrow eyebrow--light">Official process reminders</p>
+              <ul className="check-list check-list--light">
+                <li><Icon name="check" size={16} />Schedule a face-to-face “Year-End Dialogue” meeting.</li>
+                <li><Icon name="check" size={16} />The rating becomes visible to the employee once you click “Send to Year-End Dialogue”.</li>
+                <li><Icon name="check" size={16} />Agree on the final rating together; then document it and click “Send to Completion”.</li>
+                <li><Icon name="check" size={16} />Give constant feedback during the year — no surprises at Year-End.</li>
+              </ul>
+            </article>
           )}
-        />
+        </div>
       </Section>
 
       <Section id="evaluation" eyebrow="Evaluation explainer" title="How objectives and competencies fit together">
