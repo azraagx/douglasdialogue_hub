@@ -14,6 +14,7 @@ import { PromptLibrary } from './pages/PromptLibrary';
 import { LearningNuggets } from './pages/LearningNuggets';
 import { CompetencyGuide } from './pages/CompetencyGuide';
 import { NotFound } from './pages/NotFound';
+import { CopilotPreview } from './pages/CopilotPreview';
 import { InfoBar } from './components/InfoBar';
 import { Login } from './pages/Login';
 
@@ -26,6 +27,7 @@ const TITLES: Record<string, string> = {
   '/ai-prompts': 'AI Prompt Library',
   '/learning-nuggets': 'Learning Nuggets',
   '/competency-goal-guide': 'Competency & Goal Guide',
+  '/copilot-preview': 'Copilot (placeholder)',
 };
 
 /** Scroll handling: top on page change, smooth to #anchor when present. Focus moves to main for screen readers. */
@@ -76,6 +78,7 @@ function Hub() {
           <Route path="/ai-prompts" element={<PromptLibrary />} />
           <Route path="/learning-nuggets" element={<LearningNuggets />} />
           <Route path="/competency-goal-guide" element={<CompetencyGuide />} />
+          <Route path="/copilot-preview" element={<CopilotPreview />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

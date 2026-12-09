@@ -8,6 +8,7 @@ export const ROUTE_SLUGS = [
   'ai-prompts',
   'learning-nuggets',
   'competency-goal-guide',
+  'copilot-preview',
 ];
 
 export interface NavItem {

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { PRIVACY_NOTE, PROMPT_CATEGORIES, PROMPTS, type Prompt } from '../content/prompts';
 import { LINKS } from '../content/config';
 import { isVisibleFor, type PhaseId } from '../content/types';
@@ -25,6 +25,7 @@ function PromptCard({ p, index, focus }: { p: Prompt; index: number; focus: bool
     const ok = await copyText(p.text);
     setCopied(ok ? 'ok' : 'fail');
     announce(ok ? `Prompt “${p.title}” copied to clipboard.` : 'Copy failed. Please select the prompt text and copy it manually.');
+    return ok;
     if (ok) setOpen(true);
     window.setTimeout(() => setCopied('idle'), 2400);
   };
@@ -51,6 +52,18 @@ function PromptCard({ p, index, focus }: { p: Prompt; index: number; focus: bool
           <Icon name={copied === 'ok' ? 'check' : 'copy'} size={16} />
           {copied === 'ok' ? 'Copied!' : copied === 'fail' ? 'Copy failed' : 'Copy Prompt'}
         </button>
+        {LINKS.microsoftCopilot.url ? (
+          // A real link (not window.open) so pop-up blockers never interfere; the prompt is copied as the tab opens.
+          <a className="btn btn--sm btn--ghost" href={LINKS.microsoftCopilot.url} target="_blank" rel="noreferrer" onClick={() => { void copy(); }}>
+            <Icon name="external" size={16} /> Copy &amp; open Copilot
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        ) : (
+          // No official Copilot link yet: open the internal placeholder that simulates the Copilot window.
+          <Link className="btn btn--sm btn--ghost" to={`/copilot-preview?prompt=${p.id}`} onClick={() => { void copy(); }}>
+            <Icon name="sparkle" size={16} /> Copy &amp; open Copilot
+          </Link>
+        )}
         <span className="sr-only" aria-live="polite">{copied === 'ok' ? 'Copied' : ''}</span>
       </div>
       {copied === 'fail' && <p className="small error-text">Your browser blocked copying. Select the text above and copy it manually.</p>}
@@ -135,8 +148,8 @@ export function PromptLibrary() {
         <div className="how" data-reveal>
           <p className="eyebrow">How to use</p>
           <ol className="how__steps">
-            <li><span>1</span><p>Choose a prompt and click <strong>Copy Prompt</strong>.</p></li>
-            <li><span>2</span><p>Open {LINKS.microsoftCopilot.url ? <a href={LINKS.microsoftCopilot.url} target="_blank" rel="noreferrer">Microsoft Copilot</a> : 'the DOUGLAS-approved Microsoft Copilot environment'} and paste it.</p></li>
+            <li><span>1</span><p>Choose a prompt and click <strong>Copy &amp; open Copilot</strong> — or <strong>Copy Prompt</strong> if Copilot is already open.</p></li>
+            <li><span>2</span><p>Open {LINKS.microsoftCopilot.url ? <a href={LINKS.microsoftCopilot.url} target="_blank" rel="noreferrer">Microsoft Copilot</a> : 'the DOUGLAS-approved Microsoft Copilot environment'} and paste the prompt (Ctrl + V).</p></li>
             <li><span>3</span><p>Add fictional or general context only — never personal employee data.</p></li>
             <li><span>4</span><p>Use the result as inspiration; official actions happen in SAP SuccessFactors.</p></li>
           </ol>

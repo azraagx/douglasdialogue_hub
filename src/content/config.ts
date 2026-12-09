@@ -50,6 +50,9 @@ export const YEAR_END_STEP_DATES = ['Complete by 15 Sep', 'Complete by 30 Sep', 
  */
 export const LINKS = {
   sapSuccessFactors: { label: 'SAP SuccessFactors', url: '' },
+  // Empty = "Copy & open Copilot" opens the internal placeholder page (/copilot-preview).
+  // To connect the real Copilot, paste the address approved by IT — likely 'https://m365.cloud.microsoft/chat'
+  // (Microsoft 365 Copilot Chat), but confirm before go-live.
   microsoftCopilot: { label: 'Microsoft Copilot', url: '' },
 };
 

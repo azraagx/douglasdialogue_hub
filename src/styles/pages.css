@@ -229,7 +229,7 @@
 .prompt-card__toggle { display: inline-flex; align-items: center; gap: 6px; justify-self: start; font-size: 0.88rem; font-weight: 600; color: var(--mint-deep); padding: 6px 0; min-height: 36px; }
 .prompt-card__text { padding: 18px 20px; border-radius: 0; background: var(--mint-light); border-left: 3px solid var(--mint); font-size: 0.95rem; line-height: 1.6; animation: accIn var(--t) var(--ease); }
 .prompt-card__text p { font-family: var(--font); }
-.prompt-card__actions { display: flex; gap: 10px; }
+.prompt-card__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .prompt-card__related { padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.88rem; }
 .how { margin-top: 48px; padding: clamp(28px, 4vw, 44px); border-radius: 0; background: var(--n90); color: #fff; }
 .how .eyebrow { color: var(--mint); }
@@ -419,3 +419,22 @@
   .hero__float { position: relative; left: auto; bottom: auto; margin-top: -48px; margin-left: 12px; margin-right: 12px; }
   .hero__visual { flex-direction: column; align-items: stretch; }
 }
+
+/* ---------- Copilot placeholder page ---------- */
+.copilot-preview .back-link { margin-bottom: 20px; }
+.copilot-preview__banner { display: flex; gap: 14px; align-items: flex-start; max-width: 900px; padding: 16px 20px; margin-bottom: 24px; background: var(--mint-light); border: 1px dashed var(--n50); }
+.copilot-preview__banner .icon { flex: none; margin-top: 2px; }
+.copilot-mock { display: flex; flex-direction: column; max-width: 900px; min-height: 560px; border: 1px solid var(--line-strong); background: #fff; box-shadow: var(--shadow-m); }
+.copilot-mock__head { display: flex; align-items: center; gap: 14px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.copilot-mock__head .tag { margin-left: auto; }
+.copilot-mock__avatar { display: grid; place-items: center; width: 40px; height: 40px; background: var(--mint); color: #000; }
+.copilot-mock__title { font-size: 1rem; font-weight: 600; letter-spacing: 0.04em; margin: 0; }
+.copilot-mock__head p { font-size: 0.82rem; color: var(--ink-mute); margin: 0; }
+.copilot-mock__log { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 24px 22px; background: var(--stone); overflow-y: auto; }
+.copilot-mock__empty { margin: auto; max-width: 520px; text-align: center; display: grid; gap: 8px; }
+.copilot-mock__log .bubble { white-space: pre-wrap; }
+.copilot-mock__form { display: grid; gap: 10px; padding: 16px 22px 18px; border-top: 1px solid var(--line); }
+.copilot-mock__form textarea { width: 100%; resize: vertical; padding: 14px 16px; border: 1px solid #000; font: inherit; font-size: 0.95rem; line-height: 1.55; }
+.copilot-mock__form textarea:focus { outline: 2px solid #000; outline-offset: 1px; }
+.copilot-mock__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.copilot-mock__foot p { margin: 0; }

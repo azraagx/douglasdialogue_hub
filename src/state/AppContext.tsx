@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { useNavigate } from 'react-router-dom';
 import type { Role } from '../content/types';
 import { read, remove, write } from '../lib/storage';
 
@@ -30,6 +31,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(() => read('local', 'ddh.locale', { language: 'en', country: 'global' }));
   const [checked, setChecked] = useState<Record<string, boolean>>(() => read('local', 'ddh.demo-checklists', {}));
   const [assistantOpen, setAssistantOpen] = useState(false);
+  const navigate = useNavigate();
   const [liveMessage, setLive] = useState('');
 
   const announce = useCallback((msg: string) => {
@@ -47,7 +49,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSessionRole(null);
     remove('session', 'ddh.session-role');
     setAssistantOpen(false);
-  }, []);
+    // After signing in again, start on the Dashboard rather than the last page visited.
+    navigate('/', { replace: true });
+  }, [navigate]);
 
   const role: Role = sessionRole ?? 'employee';
   const signedIn = sessionRole !== null;

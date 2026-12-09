@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const routes = ['objective-setting', 'mid-year', 'year-end', 'knowledge-center', 'ai-prompts', 'learning-nuggets', 'competency-goal-guide'];
+const routes = ['objective-setting', 'mid-year', 'year-end', 'knowledge-center', 'ai-prompts', 'learning-nuggets', 'competency-goal-guide', 'copilot-preview'];
 const dist = 'dist';
 const html = readFileSync(join(dist, 'index.html'), 'utf8');
 const nested = html.replaceAll('"./', '"../');

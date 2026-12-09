@@ -25,6 +25,9 @@ After any change run `npm run build` and upload the new `dist/` folder.
 ## Links that are deliberately empty
 `LINKS.sapSuccessFactors.url` and `LINKS.microsoftCopilot.url` are empty, so the site shows a labelled
 placeholder. Paste the official, verified URL to activate them.
+While `LINKS.microsoftCopilot.url` is empty, “Copy & open Copilot” on each prompt card opens the internal
+placeholder page `/copilot-preview` (`src/pages/CopilotPreview.tsx`), which simulates the Copilot window with the
+prompt pre-filled. Once the URL is set, the button opens the real Copilot in a new tab instead.
 
 ## Competency video
 `COMPETENCY_VIDEO` in `src/pages/CompetencyGuide.tsx`. With an empty `src` the section is hidden.
