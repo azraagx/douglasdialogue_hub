@@ -74,7 +74,7 @@ export function ObjectiveSetting() {
       <PageHero
         eyebrow={`Phase 01 · ${CYCLE.label}`}
         title="Objective Setting"
-        lead="Turn ambitions into meaningful objectives. Discuss the year ahead with your manager, agree on clear objectives and build a shared understanding of what success looks like."
+        lead="Agree on clear objectives with your manager and define what success looks like for the year ahead."
         image={phase.image}
         imageAlt={phase.imageAlt}
         phase="objective-setting"
@@ -91,36 +91,36 @@ export function ObjectiveSetting() {
             <Icon name="target" size={24} />
             <h3 className="h4">Purpose</h3>
             <ul className="dot-list">
-              <li>Translate business and team priorities into meaningful individual objectives.</li>
-              <li>Create clarity on your contribution and the results expected.</li>
-              <li>Agree on how achievement will be measured.</li>
-              <li>Build the foundation for check-ins, Mid-Year and Year-End.</li>
+              <li>Turn business and team priorities into individual objectives.</li>
+              <li>Clarify your contribution and expected results.</li>
+              <li>Agree on success measures.</li>
+              <li>Guide check-ins, Mid-Year and Year-End.</li>
             </ul>
           </article>
           <article className="info-tile" data-reveal>
             <Icon name="users" size={24} />
             <h3 className="h4">Who participates</h3>
-            <p>You and your manager, together. Objective Setting can be part of a regular check-in or jour fixe — a separate meeting is not required.</p>
+            <p>Set objectives with your manager. A regular check-in or jour fixe is enough.</p>
             <p className="muted small">{CYCLE.scopeNote}</p>
           </article>
           <article className="info-tile" data-reveal>
             <Icon name="book" size={24} />
             <h3 className="h4">What to prepare</h3>
             <p>{role === 'manager'
-              ? 'Your team’s priorities and milestones — and how each team member contributes to them.'
-              : 'Ideas for your objectives based on your role, team priorities and learnings from the previous year.'}</p>
+              ? 'Team priorities, milestones and each team member’s contribution.'
+              : 'Objective ideas based on your role, team priorities and last year’s lessons.'}</p>
           </article>
           <article className="info-tile info-tile--mint" data-reveal>
             <span className="sap-badge">SAP</span>
             <h3 className="h4">Where objectives are recorded</h3>
-            <p>Enter your new objectives in the #DOUGLASDialogue form for 2026/27 in SAP SuccessFactors.</p>
+            <p>Record objectives in the 2026/27 #DOUGLASDialogue form in SAP SuccessFactors.</p>
             <p className="small">{SAP_FORM_LOCATION}</p>
             <p className="date-line"><Icon name="clock" size={16} /> {w.display} · <span className="tag tag--ok">Confirmed</span></p>
           </article>
         </div>
         <div className="callout callout--note" data-reveal>
           <Icon name="info" />
-          <div><strong>Previous Year-End still open?</strong><p>Please complete it as soon as possible. The new cycle started on 15 October as planned.</p></div>
+          <div><strong>Previous Year-End still open?</strong><p>Complete it promptly. The new cycle started on 15 October.</p></div>
         </div>
       </Section>
 
@@ -133,23 +133,23 @@ export function ObjectiveSetting() {
           <article className="type-card type-card--dark" data-reveal>
             <p className="eyebrow">Mandatory · typically 2–4</p>
             <h3 className="h3">Performance Objectives</h3>
-            <p>Priorities and focus projects that guide you for the next twelve months — the business or individual outcomes you want to achieve.</p>
+            <p>Business or individual outcomes for the next twelve months, focused on key priorities and projects.</p>
             <ul className="check-list">
-              <li><Icon name="check" size={16} />Clear and measurable, directly supporting strategic priorities.</li>
-              <li><Icon name="check" size={16} />For each objective, agree what “partially fulfilled”, “fulfilled” and “exceeded” mean.</li>
+              <li><Icon name="check" size={16} />Measurable and aligned with strategic priorities.</li>
+              <li><Icon name="check" size={16} />Define “partially fulfilled”, “fulfilled” and “exceeded” for each objective.</li>
             </ul>
           </article>
           <article className="type-card" data-reveal>
             <p className="eyebrow">Optional</p>
             <h3 className="h3">Development Objectives</h3>
-            <p>Focus on your personal and professional development — short- or long-term.</p>
+            <p>Short- or long-term personal and professional growth.</p>
             <ul className="check-list">
-              <li><Icon name="check" size={16} />Useful when new skills are needed for performance objectives, e.g. English for international projects.</li>
-              <li><Icon name="check" size={16} />On the job, off the job (trainings, self-learning) or individual (reflection, feedback).</li>
+              <li><Icon name="check" size={16} />Build skills for performance objectives, such as English for international projects.</li>
+              <li><Icon name="check" size={16} />Learn on the job, through training, self-study, reflection or feedback.</li>
             </ul>
           </article>
         </div>
-        <p className="fine-print"><Icon name="info" size={14} /> The range of two to four Performance Objectives comes from the #DOUGLASDialogue Booklet and is subject to the current process approval.</p>
+        <p className="fine-print"><Icon name="info" size={14} /> The #DOUGLASDialogue Booklet specifies two to four Performance Objectives, subject to current approval.</p>
       </Section>
 
       <Section id="smart" tone="mint" eyebrow="SMART objectives guide" title="Make your objectives meaningful">

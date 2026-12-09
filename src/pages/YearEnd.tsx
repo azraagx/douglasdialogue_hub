@@ -31,7 +31,7 @@ export function YearEnd() {
       <PageHero
         eyebrow="Phase 03"
         title="Year-End Dialogue"
-        lead="Reflect on achievements. Recognise growth. Shape what’s next. A detailed review of performance objectives and competencies at the end of the fiscal year."
+        lead="Close the fiscal year by reviewing performance objectives and competencies, recognising growth and planning ahead."
         image={phase.image}
         imageAlt={phase.imageAlt}
         tone="mint"
@@ -43,7 +43,7 @@ export function YearEnd() {
         </div>
       </PageHero>
 
-      <Section id="timeline" eyebrow="Four steps · flexible timing" title="From self-evaluation to completion" intro={<p>All steps can be scheduled between 1 September and 15 October based on mutual availability. The process is progressive: the employee completes step 1 first, then the manager completes step 2, followed by the joint dialogue.</p>}>
+      <Section id="timeline" eyebrow="Four steps · flexible timing" title="From self-evaluation to completion" intro={<p>Schedule all steps for 1 September to 15 October, subject to mutual availability. Start with employee self-evaluation, then manager evaluation and the joint dialogue.</p>}>
         <StepTimeline
           steps={YEAREND_STEPS}
           extra={(_, i) => <p className="date-line"><Icon name="clock" size={16} /> {YEAR_END_STEP_DATES[i]} <span className="tag tag--muted">Indicative</span></p>}
@@ -63,10 +63,10 @@ export function YearEnd() {
             <article className="reflect-card reflect-card--dark">
               <p className="eyebrow eyebrow--light">Official process reminders</p>
               <ul className="check-list check-list--light">
-                <li><Icon name="check" size={16} />Schedule a face-to-face “Year-End Dialogue” meeting.</li>
-                <li><Icon name="check" size={16} />The rating becomes visible to the employee once you click “Send to Year-End Dialogue”.</li>
-                <li><Icon name="check" size={16} />Agree on the final rating together; then document it and click “Send to Completion”.</li>
-                <li><Icon name="check" size={16} />Give constant feedback during the year — no surprises at Year-End.</li>
+                <li><Icon name="check" size={16} />Meet face-to-face for the Year-End Dialogue.</li>
+                <li><Icon name="check" size={16} />Click “Send to Year-End Dialogue” to share the rating.</li>
+                <li><Icon name="check" size={16} />Agree on the final rating, document it and click “Send to Completion”.</li>
+                <li><Icon name="check" size={16} />Give regular feedback throughout the year.</li>
               </ul>
             </article>
           )}
@@ -134,7 +134,7 @@ export function YearEnd() {
           <Checklist items={CHECKLISTS['year-end'][role]} title={role === 'manager' ? 'Manager · Year-End' : 'Employee · Year-End'} />
           <aside className="aside-note aside-note--light" data-reveal>
             <p className="eyebrow eyebrow--dark">No surprises</p>
-            <p className="aside-note__quote">Give feedback constantly and immediately throughout the year. The Year-End Dialogue should confirm what has already been discussed.</p>
+            <p className="aside-note__quote">Give timely feedback throughout the year so Year-End confirms earlier conversations.</p>
             <p className="small">No evaluations are entered or stored in this hub.</p>
           </aside>
         </div>

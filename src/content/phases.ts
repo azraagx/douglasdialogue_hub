@@ -236,16 +236,16 @@ export const YEAREND_STEPS: ProcessStep[] = [
   {
     id: 'self',
     title: 'Employee Self-Evaluation',
-    summary: 'Employees reflect on objectives and competencies, gather examples and prepare their assessment.',
+    summary: 'Employees assess objectives and competencies using concrete examples.',
     detail: {
       employee: [
         'Evaluate your Performance Objectives and the DOUGLAS Competencies.',
-        'Explain each rating with a short comment and concrete examples.',
-        'Click “Send to Manager” in SAP when you are done.',
+        'Support each rating with a brief comment and examples.',
+        'In SAP, click “Send to Manager”.',
       ],
       manager: [
-        'Remind your team that the self-evaluation is the first step.',
-        'Your own evaluation follows once the employee has sent the form.',
+        'Ask your team to complete their self-evaluations first.',
+        'Evaluate after receiving the employee’s form.',
       ],
     },
     sap: 'SAP action: “Send to Manager”',
@@ -253,16 +253,16 @@ export const YEAREND_STEPS: ProcessStep[] = [
   {
     id: 'manager',
     title: 'Manager Evaluation',
-    summary: 'Managers review available information, evaluate according to the current framework and prepare feedback.',
+    summary: 'Managers review evidence, apply the current framework and prepare feedback.',
     detail: {
       employee: [
         'Your manager evaluates your Performance Objectives and competencies.',
-        'As soon as your manager clicks “Send to Year-End Dialogue”, the rating becomes visible to you.',
+        'Your manager shares the rating via “Send to Year-End Dialogue”.',
       ],
       manager: [
-        'Evaluate objectives and competencies and explain each rating with a comment.',
-        'Prepare concrete, specific feedback and examples.',
-        'Click “Send to Year-End Dialogue” when you are done.',
+        'Rate objectives and competencies. Comment on each rating.',
+        'Prepare specific feedback and examples.',
+        'Click “Send to Year-End Dialogue”.',
       ],
     },
     sap: 'SAP action: “Send to Year-End Dialogue”',
@@ -270,15 +270,15 @@ export const YEAREND_STEPS: ProcessStep[] = [
   {
     id: 'dialogue',
     title: 'Dialogue',
-    summary: 'Employee and manager discuss results, achievements, expectations and development.',
+    summary: 'Discuss results, achievements, expectations and development together.',
     detail: {
       employee: [
-        'Present your self-assessment on objectives and competencies.',
-        'Discuss differences in view openly and talk about your development.',
+        'Share your objective and competency self-assessment.',
+        'Discuss differing views openly and explore development.',
       ],
       manager: [
         'Schedule a face-to-face “Year-End Dialogue” meeting.',
-        'Reflect on and discuss the evaluation of competencies and objectives.',
+        'Discuss the competency and objective ratings.',
         'Give concrete feedback and agree on the final rating together.',
       ],
     },
@@ -286,9 +286,9 @@ export const YEAREND_STEPS: ProcessStep[] = [
   {
     id: 'completion',
     title: 'Completion',
-    summary: 'The final evaluation is documented and the process is completed in SAP SuccessFactors.',
+    summary: 'Record the final evaluation and complete the process in SAP SuccessFactors.',
     detail: {
-      employee: ['Your manager documents the final evaluation in SAP.', 'Keep your agreed development ideas in mind for the next Objective Setting.'],
+      employee: ['Your manager documents the final evaluation in SAP.', 'Bring agreed development ideas into the next Objective Setting.'],
       manager: ['Adjust and document the final evaluation.', 'Click “Send to Completion” in SAP.'],
     },
     sap: 'SAP action: “Send to Completion”',
@@ -388,18 +388,18 @@ export const CHECKLISTS: Record<PhaseId, Record<Role, ChecklistItem[]>> = {
   },
   'year-end': {
     employee: [
-      { id: 'ye-e1', text: 'Collect examples for each objective and competency' },
-      { id: 'ye-e2', text: 'Complete your self-evaluation with comments' },
+      { id: 'ye-e1', text: 'Gather examples for each objective and competency' },
+      { id: 'ye-e2', text: 'Add comments to your self-evaluation' },
       { id: 'ye-e3', text: 'Click “Send to Manager” in SAP' },
-      { id: 'ye-e4', text: 'Prepare topics and questions for the dialogue' },
-      { id: 'ye-e5', text: 'Discuss and agree on development ideas for next year' },
+      { id: 'ye-e4', text: 'Prepare discussion topics and questions' },
+      { id: 'ye-e5', text: 'Agree on development ideas for next year' },
     ],
     manager: [
-      { id: 'ye-m1', text: 'Evaluate objectives and competencies with comments' },
-      { id: 'ye-m2', text: 'Include Leadership Competencies for people leaders' },
+      { id: 'ye-m1', text: 'Rate and comment on objectives and competencies' },
+      { id: 'ye-m2', text: 'Cover Leadership Competencies for people leaders' },
       { id: 'ye-m3', text: 'Click “Send to Year-End Dialogue” in SAP' },
-      { id: 'ye-m4', text: 'Hold a face-to-face dialogue and agree on the final rating' },
-      { id: 'ye-m5', text: 'Document the final evaluation and click “Send to Completion”' },
+      { id: 'ye-m4', text: 'Meet face-to-face and agree on the final rating' },
+      { id: 'ye-m5', text: 'Record the final evaluation and click “Send to Completion”' },
     ],
   },
 };

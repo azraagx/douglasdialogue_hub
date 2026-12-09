@@ -69,7 +69,7 @@ function Journey() {
   const now = currentPhase();
   const ref = useReveal<HTMLOListElement>();
   return (
-    <Section id="journey" eyebrow="Your annual journey" title="Three phases. One continuous dialogue." intro={<p>Each phase builds on the last — from setting objectives, to reflecting mid-way, to recognising growth at Year-End. Select a phase to open its guide.</p>}>
+    <Section id="journey" eyebrow="Your annual journey" title="Three phases. One continuous dialogue." intro={<p>Set objectives, review progress at Mid-Year and recognise growth at Year-End. Open any phase for guidance.</p>}>
       <ol className="journey" ref={ref}>
         <span className="journey__line" aria-hidden="true" />
         {PHASES.map((p, i) => {
@@ -152,7 +152,7 @@ function NextSteps() {
 function Modules() {
   const ref = useReveal<HTMLDivElement>();
   return (
-    <Section id="resources" eyebrow="Find the right resource" title="Everything for your dialogue, in one place." intro={<p>Your Dialogue Dashboard brings together four resource modules — each designed to answer a question in minutes, not hours.</p>}>
+    <Section id="resources" eyebrow="Find the right resource" title="Everything for your dialogue, in one place." intro={<p>Four resources help you find quick answers and prepare for your dialogue.</p>}>
       <div className="modules" ref={ref}>
         {MODULES.map((m, i) => (
           <SmartLink key={m.to} to={m.to} className={`module-card ${m.image ? 'module-card--image' : ''} module-card--${i}`} data-reveal style={{ ['--i' as string]: i }}>

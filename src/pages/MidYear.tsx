@@ -55,7 +55,7 @@ export function MidYear() {
       <PageHero
         eyebrow="Phase 02"
         title="Mid-Year Dialogue"
-        lead="Pause. Reflect. Realign. A structured conversation about the first six months — achievements, challenges and changed priorities. It is a progress conversation, not the final annual rating."
+        lead="Review progress, achievements, challenges and shifting priorities from the first six months. The final rating comes at Year-End."
         image={phase.image}
         imageAlt={phase.imageAlt}
         phase="mid-year"
@@ -66,14 +66,14 @@ export function MidYear() {
         </div>
       </PageHero>
 
-      <Section id="purpose" eyebrow="Purpose & overview" title="Time for reflection in the middle of the year">
+      <Section id="purpose" eyebrow="Purpose & overview" title="Reflect on the first six months">
         <div className="purpose-list">
           {[
-            ['Review progress', 'Look at progress against agreed objectives — which (partial) objectives have been reached?'],
-            ['Recognise successes', 'Highlight notable achievements and acknowledge them with appreciation.'],
-            ['Identify barriers & changes', 'Clarify challenges, changed strategic conditions, project changes and priorities.'],
-            ['Discuss development', 'Talk about strengths, potential for improvement and the support that helps.'],
-            ['Adjust when appropriate', 'Align objectives for the second half of the year, following the applicable process.'],
+            ['Review progress', 'Which agreed objectives have you fully or partly achieved?'],
+            ['Recognise successes', 'Celebrate what went well.'],
+            ['Identify barriers & changes', 'Discuss barriers and shifts in strategy, projects or priorities.'],
+            ['Discuss development', 'Discuss strengths, growth areas and support needs.'],
+            ['Adjust when appropriate', 'Align second-half objectives using the applicable process.'],
           ].map(([t, d], i) => (
             <div key={t} className="purpose-item" data-reveal style={{ ['--i' as string]: i }}>
               <span className="purpose-item__n">{String(i + 1).padStart(2, '0')}</span>
@@ -113,7 +113,7 @@ export function MidYear() {
           <Checklist items={CHECKLISTS['mid-year'][role]} title={role === 'manager' ? 'Manager · Mid-Year' : 'Employee · Mid-Year'} />
           <aside className="aside-note" data-reveal>
             <p className="eyebrow">Good to know</p>
-            <p className="aside-note__quote">We recommend that all employees and managers take part in the Mid-Year Dialogue — for an appreciative reflection on the first six months.</p>
+            <p className="aside-note__quote">We encourage all employees and managers to reflect together on their first six months.</p>
             <p className="muted small">#DOUGLASDialogue Booklet · Mid-Year FAQ</p>
           </aside>
         </div>
