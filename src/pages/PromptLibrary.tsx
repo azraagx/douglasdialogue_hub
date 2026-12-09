@@ -86,12 +86,13 @@ export function PromptLibrary() {
     setParams(n, { replace: true });
   };
 
+  // Prompts for the signed-in role, numbered P1, P2, … within that role (stable while filtering).
+  const mine = useMemo(() => PROMPTS.filter((p) => isVisibleFor(p.role, role)), [role]);
   const results = useMemo(
-    () => PROMPTS.filter((p) =>
+    () => mine.filter((p) =>
       (phase === 'any' || p.phase === phase) &&
-      isVisibleFor(p.role, role) &&
       (category === 'any' || p.category === category)),
-    [phase, role, category],
+    [mine, phase, category],
   );
   const filtersOn = phase !== 'any' || category !== 'any';
 
@@ -130,7 +131,7 @@ export function PromptLibrary() {
           {filtersOn && <button type="button" className="btn btn--ghost btn--sm" onClick={() => setParams(new URLSearchParams(), { replace: true })}><Icon name="reset" size={16} /> Reset</button>}
         </div>
 
-        <p className="kc__count" role="status" aria-live="polite">{results.length} of {PROMPTS.filter((p) => isVisibleFor(p.role, role)).length} prompts</p>
+        <p className="kc__count" role="status" aria-live="polite">{results.length} of {mine.length} prompts</p>
 
         {results.length === 0 ? (
           <div className="empty">
@@ -141,7 +142,7 @@ export function PromptLibrary() {
           </div>
         ) : (
           <div className="prompt-grid" key={`${phase}${role}${category}`}>
-            {results.map((p) => <PromptCard key={p.id} p={p} index={PROMPTS.indexOf(p)} focus={params.get('prompt') === p.id} />)}
+            {results.map((p) => <PromptCard key={p.id} p={p} index={mine.indexOf(p)} focus={params.get('prompt') === p.id} />)}
           </div>
         )}
 
