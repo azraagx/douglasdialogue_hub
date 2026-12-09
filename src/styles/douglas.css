@@ -4,7 +4,7 @@
    flat surfaces with hairlines instead of shadows.
    ===================================================================== */
 :root {
-  --font: 'Avenir Next', 'Avenir', 'Nunito Sans Variable', 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Avenir Next', 'AvenirNext', 'Nunito Sans Variable', 'Nunito Sans', Helvetica, Arial, sans-serif;
   --bg: #ffffff;
   --stone: #f5f4f3;
   --line: #e6e2e0;

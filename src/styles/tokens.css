@@ -23,7 +23,7 @@
   --ink-mute: #6f6560;       /* AA on --bg */
 
   /* Type */
-  --font: 'Avenir Next', 'Avenir', 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Avenir Next', 'AvenirNext', 'Nunito Sans Variable', 'Nunito Sans', Helvetica, Arial, sans-serif;
   --fs-display: clamp(2.6rem, 1.4rem + 3.6vw, 4.5rem);
   --fs-h1: clamp(2.4rem, 1.5rem + 2.8vw, 4rem);
   --fs-h2: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
